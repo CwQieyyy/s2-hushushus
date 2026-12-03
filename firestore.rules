@@ -2,6 +2,13 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // Setup lead adds this once
+    function shopOwner(shopId) {
+      return get(/databases/$(database)/documents/vendors/$(shopId)).data.ownerUid;
+    }
+
+    // Default: deny access unless a feature rule allows it
     match /{document=**} {
       allow read, write: if false;
     }

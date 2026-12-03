@@ -73,6 +73,79 @@
     ]
   },
   {
+    "id": "2413110-yumsjom",
+    "name": "Yumsjom",
+    "location": "Plaza Hafsa Backgate",
+    "openHours": "8:00 am - 9:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2413110-yumsjom-1",
+        "name": "Nasi Lemak Paru",
+        "description": "Coconut rice served with spiced beef lung and sambal",
+        "price": 5.0,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2413110-yumsjom-2",
+        "name": "Nasi Goreng Kampung",
+        "description": "Fried rice with vegetables and anchovies",
+        "price": 4.5,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2413110-yumsjom-3",
+        "name": "Nasi Goreng Daging",
+        "description": "Fried rice with smoky beef",
+        "price": 6.0,
+        "category": "Rice",
+        "available": true
+      },
+      {
+        "id": "2413110-yumsjom-4",
+        "name": "Kuey Teow Sup",
+        "description": "Comforting flat rice noodles in a savory broth",
+        "price": 6.0,
+        "category": "Noodles",
+        "available": true
+      },
+      {
+        "id": "2413110-yumsjom-5",
+        "name": "Tom Yum Seafood Noodles",
+        "description": "Spicy and sour noodle soup with fresh seafood",
+        "price": 8.0,
+        "category": "Noodles",
+        "available": true
+      },
+      {
+        "id": "2413110-yumsjom-6",
+        "name": "Iced Milo Truck",
+        "description": "Chilled chocolate malt drink fresh as from the Milo Truck",
+        "price": 3.0,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2413110-yumsjom-7",
+        "name": "Iced Peach Black Tea",
+        "description": "Refreshing iced black tea with peach",
+        "price": 2.5,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+         "id": "2413110-yumsjom-8",
+         "name": "Cucur Udang",
+         "description": "Crispy golden shrimp fritters",
+         "price": 3.0,
+         "category": "Snacks",
+         "available": true
+       }
+      ]
+    },
+   {
     "id": "2418002-bulanbrew-restaurant",
     "name": "Bulan Brew",
     "location": "Mahallah Halimah, Ground Floor",

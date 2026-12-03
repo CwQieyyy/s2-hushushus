@@ -136,12 +136,93 @@
         "available": true
       },
       {
-        "id": "2413110-yumsjom-8",
-        "name": "Cucur Udang",
-        "description": "Crispy golden shrimp fritters",
-        "price": 3.0,
-        "category": "Snacks",
-        "available": true
+         "id": "2413110-yumsjom-8",
+         "name": "Cucur Udang",
+         "description": "Crispy golden shrimp fritters",
+         "price": 3.0,
+         "category": "Snacks",
+         "available": true
+       }
+      ]
+    },
+   {
+    "id": "2418002-bulanbrew-restaurant",
+    "name": "Bulan Brew",
+    "location": "Mahallah Halimah, Ground Floor",
+    "openHours": "7:00 am - 10:00 pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2418002-bulanbrew-1",
+        "name": "Nasi Goreng Kampung",
+        "description": "Fried rice with anchovies, vegetables, egg and sambal.",
+        "price": 7,
+        "category": "Rice",
+        "available": true,
+        "popularity": 8
+      },
+      {
+        "id": "2418002-bulanbrew-2",
+        "name": "Nasi Lemak",
+        "description": "Coconut rice with sambal, anchovies and egg.",
+        "price": 7,
+        "category": "Rice",
+        "available": true,
+        "popularity": 10
+      },
+      {
+        "id": "2418002-bulanbrew-3",
+        "name": "Nasi Ayam Penyet",
+        "description": "Fried chicken with rice, spicy sambal and fresh vegetables.",
+        "price": 6.5,
+        "category": "Rice",
+        "available": true,
+        "popularity": 5
+      },
+      {
+        "id": "2418002-bulanbrew-4",
+        "name": "Fried Kuey Teow",
+        "description": "Flat rice noodles stir-fried with egg, bean sprouts and savory sauce.",
+        "price": 7,
+        "category": "Noodle",
+        "available": true,
+        "popularity": 8
+      },
+      {
+        "id": "2418002-bulanbrew-5",
+        "name": "Mee Goreng",
+        "description": "Fried noodles",
+        "price": 6.5,
+        "category": "Noodle",
+        "available": true,
+        "popularity": 5
+      },
+      {
+        "id": "2418002-bulanbrew-6",
+        "name": "Curry Mee with Chicken",
+        "description": "Yellow noodles in rich curry broth with chicken and vegetables.",
+        "price": 8,
+        "category": "Noodle",
+        "available": true,
+        "popularity": 4
+      },
+      {
+        "id": "2418002-bulanbrew-7",
+        "name": "Iced Teh Tarik",
+        "description": "Iced version of the popular Malaysian tea",
+        "price": 3.5,
+        "category": "Drinks",
+        "available": true,
+        "popularity": 10
+      },
+      {
+        "id": "2418002-bulanbrew-8",
+        "name": "Iced Lemon Tea",
+        "description": "Refreshing iced tea with lemon",
+        "price": 3,
+        "category": "Drinks",
+        "available": true,
+        "popularity": 6
       }
     ]
   }

@@ -73,6 +73,23 @@
     ]
   },
   {
+    "id": "2413997-chowder-fed",
+    "name": "Chowder Fed",
+    "location": "Mahallah Bilal Entrance",
+    "openHours": "7:00 am - 10:30 pm",
+    "isOpen": true,
+    "menu": [
+      {"id": "2413997-m1", "name": "Mi Tarik", "description": "Traditional hand-pulled noodles served with flavourful broth.", "price": 7.5, "category": "Noodles", "available": true, "popular": true},
+      {"id": "2413997-m2", "name": "Shawarma", "description": "Juicy seasoned meat wrapped in soft flatbread with fresh vegetables and sauce.", "price": 6.5, "category": "Wraps", "available": true, "popular": true},
+      {"id": "2413997-m3", "name": "Teh Tarik", "description": "Classic Malaysian pulled milk tea with a rich and creamy taste.", "price": 2.5, "category": "Drinks", "available": true, "popular": true},
+      {"id": "2413997-m4", "name": "Nasi Goreng", "description": "Fragrant fried rice cooked with vegetables, seasoning and egg.", "price": 6.5, "category": "Rice", "available": true, "popular": false},
+      {"id": "2413997-m5", "name": "Mee Goreng", "description": "Stir-fried noodles prepared with vegetables and savoury sauce.", "price": 7, "category": "Noodles", "available": true, "popular": false},
+      {"id": "2413997-m6", "name": "Milo Ais", "description": "Chilled chocolate malt drink served with ice.", "price": 3.0, "category": "Drinks", "available": true, "popular": false},
+      {"id": "2413997-m7", "name": "Nasi Lemak", "description": "Fragrant coconut rice served with traditional sambal and accompaniments.", "price": 5.0, "category": "Rice", "available": true, "popular": true},
+      {"id": "2413997-m8", "name": "Chicken Rice", "description": "Steamed rice served with tender chicken and savoury sauce.", "price": 7.0, "category": "Rice", "available": true, "popular": false}
+      ]
+  },
+  {
     "id": "2419572-crave-corner",
     "name": "Crave Corner",
     "location": "Taman Bukit Dahlia, Pasir Gudang",

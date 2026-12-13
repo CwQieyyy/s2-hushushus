@@ -3,12 +3,139 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Setup lead adds this once
-    function shopOwner(shopId) {
-      return get(/databases/$(database)/documents/vendors/$(shopId)).data.ownerUid;
+     function isAdmin() {
+      return request.auth != null
+        && exists(
+          /databases/$(database)/documents/users/$(request.auth.uid)
+        )
+        && get(
+          /databases/$(database)/documents/users/$(request.auth.uid)
+        ).data.role == 'admin';
     }
 
-    // Default: deny access unless a feature rule allows it
+    
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isGroupMember(groupId) {
+      return signedIn() &&
+        exists(/databases/$(database)/documents/groupOrders/$(groupId)/members/$(request.auth.uid));
+    }
+
+     match /users/{userId} {
+  allow read: if signedIn()
+    && request.auth.uid == userId;
+
+  allow write: if false;
+
+  match /groupOrders/{groupId} {
+    allow read: if signedIn()
+      && request.auth.uid == userId;
+
+    allow create, update: if signedIn()
+      && request.auth.uid == userId
+      && request.resource.data.groupOrderId == groupId
+      && request.resource.data.shopId is string
+      && request.resource.data.groupName is string
+      && exists(
+        /databases/$(database)/documents/groupOrders/$(groupId)/members/$(request.auth.uid)
+      );
+
+    allow delete: if false;
+  }
+}
+
+    match /vendors/{vendorId} {
+      allow read: if isAdmin()
+        || (
+          signedIn()
+          && resource.data.ownerUid == request.auth.uid
+        );
+
+      allow write: if isAdmin();
+    }
+
+    // Feature: Group Orders
+    // Owner: 2413110
+    
+    match /groupOrderCodes/{code} {
+  
+      allow get: if signedIn();
+
+            allow create: if signedIn()
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.groupOrderId is string
+        && getAfter(
+          /databases/$(database)/documents/groupOrders/$(request.resource.data.groupOrderId)
+        ).data.createdBy == request.auth.uid
+        && getAfter(
+          /databases/$(database)/documents/groupOrders/$(request.resource.data.groupOrderId)
+        ).data.joinCode == code;
+
+      allow update, delete, list: if false;
+    }
+
+    match /groupOrders/{groupId} {
+
+      allow read: if isGroupMember(groupId)
+        || (
+          signedIn()
+          && exists(/databases/$(database)/documents/groupOrderCodes/$(resource.data.joinCode))
+          && get(/databases/$(database)/documents/groupOrderCodes/$(resource.data.joinCode)).data.groupOrderId == groupId
+        );
+
+      allow create: if signedIn()
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.status == 'open'
+        && request.resource.data.shopId is string
+        && request.resource.data.groupName is string
+        && request.resource.data.joinCode is string;
+
+      allow update: if signedIn()
+        && resource.data.createdBy == request.auth.uid
+        && resource.data.status == 'open'
+        && request.resource.data.status == 'closed'
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status', 'closedAt']);
+
+      allow delete: if false;
+
+      match /members/{memberUid} {
+        allow read: if isGroupMember(groupId);
+
+        allow create: if signedIn()
+          && memberUid == request.auth.uid
+          && request.resource.data.uid == request.auth.uid
+          && (
+            getAfter(
+              /databases/$(database)/documents/groupOrders/$(groupId)
+            ).data.createdBy == request.auth.uid
+            ||
+            (
+              get(/databases/$(database)/documents/groupOrders/$(groupId)).data.status == 'open'
+              && exists(/databases/$(database)/documents/groupOrderCodes/$(get(/databases/$(database)/documents/groupOrders/$(groupId)).data.joinCode))
+              && get(/databases/$(database)/documents/groupOrderCodes/$(get(/databases/$(database)/documents/groupOrders/$(groupId)).data.joinCode)).data.groupOrderId == groupId
+            )
+          );
+
+        allow update, delete: if false;
+      }
+
+      match /items/{itemId} {
+        allow read: if isGroupMember(groupId);
+
+        allow create: if isGroupMember(groupId)
+          && get(/databases/$(database)/documents/groupOrders/$(groupId)).data.status == 'open'
+          && request.resource.data.addedBy == request.auth.uid
+          && request.resource.data.itemName is string
+          && request.resource.data.price is number
+          && request.resource.data.quantity == 1;
+
+        allow update, delete: if false;
+      }
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

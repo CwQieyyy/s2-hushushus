@@ -8,7 +8,57 @@ service cloud.firestore {
       return get(/databases/$(database)/documents/vendors/$(shopId)).data.ownerUid;
     }
 
-    // Default: deny access unless a feature rule allows it
+    function isFavoritesOwner(userId) {
+      return request.auth != null
+        && request.auth.uid == userId;
+    }
+
+    // Feature: favourites
+    // Owner: 2418002
+    match /users/{userId}/favourites/{favouriteId} {
+
+      allow read, delete:
+        if isFavoritesOwner(userId);
+
+      allow create, update:
+        if isFavoritesOwner(userId)
+
+        && request.resource.data.keys().hasAll([
+          'itemId',
+          'vendorId',
+          'vendorName',
+          'itemName',
+          'description',
+          'price',
+          'category',
+          'available',
+          'savedAt'
+        ])
+
+        && request.resource.data.keys().hasOnly([
+          'itemId',
+          'vendorId',
+          'vendorName',
+          'itemName',
+          'description',
+          'price',
+          'category',
+          'available',
+          'savedAt'
+        ])
+
+        && request.resource.data.itemId == favouriteId
+        && request.resource.data.vendorId is string
+        && request.resource.data.vendorName is string
+        && request.resource.data.itemName is string
+        && request.resource.data.description is string
+        && request.resource.data.price is number
+        && request.resource.data.category is string
+        && request.resource.data.available is bool
+        && request.resource.data.savedAt is timestamp;
+    }
+
+    // Default security: deny everything else.
     match /{document=**} {
       allow read, write: if false;
     }

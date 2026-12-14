@@ -107,3 +107,159 @@ a.card:hover { border-color: var(--green-light); }
 .btn-outline { background: #fff; color: var(--green); border: 1px solid var(--green); margin-top: 0.5rem; }
 .user-name { opacity: 0.9; font-size: 0.9rem; }
 .nav { align-items: center; }
+
+/* Allergen and Halal Information Feature */
+
+.allergen-info {
+  margin: 0.75rem 0;
+  padding: 0.65rem;
+  background: #f7f8fa;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+.allergen-info ul {
+  margin: 0.35rem 0;
+  padding-left: 1.25rem;
+}
+
+.allergen-info li {
+  margin-bottom: 0.2rem;
+}
+
+.halal-status {
+  display: inline-block;
+  margin: 0.5rem 0 0.25rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.halal-certified {
+  background: #e3f7e8;
+  color: #1b7a3a;
+}
+
+.halal-vendor_declared {
+  background: #e6f2f0;
+  color: #00685e;
+}
+
+.halal-not_specified {
+  background: #f0f1f3;
+  color: #616e7c;
+}
+
+.halal-non_halal {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.allergen-manager {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.allergen-manager h3 {
+  margin-top: 0;
+}
+
+.allergen-manager form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.allergen-manager label,
+.allergen-manager legend {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.allergen-manager select,
+.allergen-manager textarea {
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid #c5cbd3;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.allergen-manager textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.allergen-manager fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.6rem;
+  border: 1px solid #e4e7eb;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.allergen-manager fieldset label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 400;
+}
+
+.allergen-manager button {
+  padding: 0.65rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--green);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.allergen-manager button:disabled {
+  background: #c5cbd3;
+  cursor: not-allowed;
+}
+
+/* Allergen Manager UI adjustments */
+
+.allergen-manager form {
+  gap: 1rem;
+}
+
+.allergen-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.allergen-section fieldset {
+  margin: 0;
+  width: 100%;
+}
+
+.allergen-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.allergen-options label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.allergen-options input {
+  accent-color: var(--green);
+}
+
+@media (max-width: 480px) {
+  .allergen-options {
+    grid-template-columns: 1fr;
+  }
+}

@@ -2,11 +2,14 @@ import { Link, useParams } from 'react-router'
 import { useVendors } from '../hooks/useVendors.js'
 import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
+import { useAuth } from '../hooks/useAuth.js'
+import AllergenHalalManager from '../features/AllergensHalal/components/AllergenHalalManager.jsx'
 
 // The :id part of /vendor/:id arrives through useParams().
 function VendorPage() {
   const { id } = useParams()
   const { vendors, loading, error, reload } = useVendors()
+  const { userRole } = useAuth()
 
   if (loading) return <Loading />
   if (error) return <ErrorMessage message={error} onRetry={reload} />
@@ -27,6 +30,7 @@ function VendorPage() {
       <h2 className="section-title">{vendor.name}</h2>
       <p className="muted">{vendor.location} · {vendor.openHours}</p>
       <MenuList items={vendor.menu} />
+      {userRole === 'vendor' && (<AllergenHalalManager vendor={vendor} />)}
     </section>
   )
 }

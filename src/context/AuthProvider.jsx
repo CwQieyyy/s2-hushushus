@@ -8,21 +8,38 @@ import {
   onAuthStateChanged,
   updateProfile,
 } from 'firebase/auth'
-import { auth } from '../firebase.js'
+import { auth, db } from '../firebase.js'
+import { doc, getDoc } from 'firebase/firestore'
 import { AuthContext } from './auth-context.js'
 
 // AuthProvider keeps the signed-in user in state and shares it, like CartProvider does for the cart.
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null)
+  const [userRole, setUserRole] = useState(null)
   const [loading, setLoading] = useState(true) // true until Firebase tells us who is signed in
 
   useEffect(() => {
     // onAuthStateChanged fires once on load and again on every sign-in or sign-out.
     // It returns an unsubscribe function, which is exactly what an effect cleanup needs.
-    const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
       setUser(firebaseUser)
-      setLoading(false)
-    })
+      setUserRole(null)
+
+      if (firebaseUser) {
+        try {
+          const userRef = doc(db, 'users', firebaseUser.uid)
+          const userSnapshot = await getDoc(userRef)
+
+      if (userSnapshot.exists()) {
+        setUserRole(userSnapshot.data().role || null)
+      }
+    } catch (error) {
+      console.error('Failed to retrieve user role:', error)
+    }
+  }
+
+  setLoading(false)
+})
     return unsubscribe
   }, [])
 
@@ -44,6 +61,6 @@ export function AuthProvider({ children }) {
     return signOut(auth)
   }
 
-  const value = { user, loading, register, login, loginWithGoogle, logout }
+  const value = { user, userRole, loading, register, login, loginWithGoogle, logout }
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }

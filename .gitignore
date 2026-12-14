@@ -3,3 +3,6 @@ dist
 .env.local
 .firebase
 *.log
+
+# Ratings and Reviews local testing
+.env.reviewtest.local

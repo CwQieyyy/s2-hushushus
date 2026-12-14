@@ -1,0 +1,260 @@
+/* Feature: Rating & Reviews */
+/* Owner: 2419572 */
+
+.rr-section {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.rr-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.rr-summary {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  margin-bottom: 24px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  color: #1f2937;
+}
+
+.rr-average {
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.rr-stars {
+  color: #b77908;
+  font-size: 1.3rem;
+  letter-spacing: 3px;
+}
+
+.rr-muted {
+  color: #6b7280;
+  font-size: 0.9rem;
+  margin: 6px 0;
+}
+
+.rr-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  color: #1f2937;
+}
+
+.rr-form h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.rr-form label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.rr-star-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.rr-star-button {
+  background: transparent;
+  border: none;
+  padding: 4px;
+  font-size: 2rem;
+  line-height: 1.3;
+  color: #9ca3af;
+  cursor: pointer;
+  transition:
+    color 0.15s,
+    transform 0.15s;
+}
+
+.rr-star-button:hover {
+  color: #b77908;
+  transform: scale(1.1);
+}
+
+.rr-star-button.rr-selected {
+  color: #b77908;
+}
+
+.rr-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font: inherit;
+  color: #1f2937;
+  background: #ffffff;
+  resize: vertical;
+  min-height: 100px;
+}
+
+.rr-form textarea:focus {
+  outline: 2px solid #b77908;
+  outline-offset: 2px;
+}
+
+.rr-character-count {
+  margin: 0;
+  text-align: right;
+  color: #6b7280;
+  font-size: 0.8rem;
+}
+
+.rr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.rr-primary-button,
+.rr-secondary-button,
+.rr-delete-button {
+  padding: 10px 16px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.rr-primary-button {
+  background: #92400e;
+  color: #ffffff;
+  border: 1px solid #92400e;
+}
+
+.rr-primary-button:hover {
+  background: #78350f;
+}
+
+.rr-secondary-button {
+  background: #ffffff;
+  color: #374151;
+  border: 1px solid #d1d5db;
+}
+
+.rr-secondary-button:hover {
+  background: #f3f4f6;
+}
+
+.rr-delete-button {
+  background: #fff1f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.rr-delete-button:hover {
+  background: #fee2e2;
+}
+
+.rr-section button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.rr-section button:focus-visible {
+  outline: 2px solid #92400e;
+  outline-offset: 3px;
+}
+
+/* Customer reviews */
+
+.rr-review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.rr-review-list h3 {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+}
+
+.rr-review-card {
+  padding: 18px;
+  background: #ffffff;
+  color: #1f2937;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.rr-review-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.rr-comment {
+  margin: 12px 0;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.rr-error {
+  padding: 12px;
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+.rr-success {
+  padding: 12px;
+  background: #f0fdf4;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  .rr-section {
+    margin-top: 24px;
+  }
+
+  .rr-summary,
+  .rr-form,
+  .rr-review-card {
+    padding: 14px;
+  }
+
+  .rr-average {
+    font-size: 2.3rem;
+  }
+
+  .rr-review-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .rr-primary-button {
+    flex: 1;
+  }
+}

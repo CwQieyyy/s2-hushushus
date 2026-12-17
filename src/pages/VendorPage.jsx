@@ -38,7 +38,8 @@ function VendorPage() {
             {vendor.location} · {vendor.openHours}
           </p>
         </div>
-
+        {/* Feature: Group Orders*/}
+        {/* Owner: 2413110 */}
         <button
           className="group-order-toggle"
           onClick={() => setShowGroupOrders(!showGroupOrders)}

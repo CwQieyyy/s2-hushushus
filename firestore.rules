@@ -260,6 +260,67 @@ service cloud.firestore {
       }
     }
 
+    // Feature: Queue Estimator
+    // Owner: 2416428
+
+    // Check whether the logged-in user owns this shop.
+    function isShopOwner(shopId) {
+      return signedIn()
+        && get(
+          /databases/$(database)/documents/vendors/$(shopId)
+        ).data.ownerUid == request.auth.uid;
+    }
+
+    // Public queue preparation settings.
+    match /shopQueueSettings/{shopId} {
+      // Authenticated users can view preparation time.
+      allow read: if signedIn();
+
+      // Only the shop owner or admin can create/update settings.
+      allow create: if (isShopOwner(shopId) || isAdmin())
+        && request.resource.data.keys().hasOnly(['prepMinutes'])
+        && request.resource.data.prepMinutes is int
+        && request.resource.data.prepMinutes >= 1
+        && request.resource.data.prepMinutes <= 120;
+
+      allow update: if (isShopOwner(shopId) || isAdmin())
+        && request.resource.data.diff(resource.data)
+          .affectedKeys().hasOnly(['prepMinutes'])
+        && request.resource.data.prepMinutes is int
+        && request.resource.data.prepMinutes >= 1
+        && request.resource.data.prepMinutes <= 120;
+
+      allow delete: if false;
+    }
+
+    // Public queue records for each shop.
+    match /shopQueues/{shopId}/orders/{orderId} {
+      // Authenticated users can see queue records.
+      allow read: if signedIn();
+
+      // Customers can create a basic pending queue record.
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly([
+          'status',
+          'createdAt'
+        ])
+        && request.resource.data.status == 'pending'
+        && request.resource.data.createdAt == request.time;
+
+      // Only the shop owner or admin can update order status.
+      allow update: if (isShopOwner(shopId) || isAdmin())
+        && request.resource.data.diff(resource.data)
+          .affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in [
+          'pending',
+          'preparing',
+          'completed',
+          'cancelled'
+        ];
+
+      allow delete: if false;
+    }
+
     // Default security: deny everything else.
     match /{document=**} {
       allow read, write: if false;

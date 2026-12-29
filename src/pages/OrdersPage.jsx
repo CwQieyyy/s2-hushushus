@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { useCart } from '../hooks/useCart.js'
 
 function OrdersPage() {
-  const { orders } = useCart()
+  const { orders = [] } = useCart()
 
   if (orders.length === 0) {
     return (
@@ -23,9 +23,13 @@ function OrdersPage() {
               Pickup {order.pickupTime} · Mahallah {order.mahallah}
             </p>
             <p className="muted">
-              {order.lines.map((l) => `${l.qty}× ${l.item.name}`).join(', ')}
+              {(order.lines ?? [])
+                .map((l) => `${l.qty}× ${l.item.name}`)
+                .join(', ') || 'Order item details unavailable'}
             </p>
-            <p className="price">RM {order.total.toFixed(2)}</p>
+            <p className="price">
+              RM {(order.total ?? 0).toFixed(2)}
+            </p>
           </li>
         ))}
       </ul>

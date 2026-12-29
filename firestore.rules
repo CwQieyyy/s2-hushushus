@@ -3,59 +3,74 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Setup lead adds this once
-    function shopOwner(shopId) {
-      return get(/databases/$(database)/documents/vendors/$(shopId)).data.ownerUid;
+    // Check whether the logged-in user is an administrator.
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
     }
 
+    // Check whether the user owns the account.
     function isFavoritesOwner(userId) {
       return request.auth != null
         && request.auth.uid == userId;
     }
 
-    // Feature: favourites
-    // Owner: 2418002
-    match /users/{userId}/favourites/{favouriteId} {
+    // User account and role information.
+    match /users/{userId} {
+      allow read: if request.auth != null
+        && request.auth.uid == userId;
 
-      allow read, delete:
-        if isFavoritesOwner(userId);
+      allow write: if false;
 
-      allow create, update:
-        if isFavoritesOwner(userId)
+      // Favorites feature.
+      match /favourites/{favouriteId} {
 
-        && request.resource.data.keys().hasAll([
-          'itemId',
-          'vendorId',
-          'vendorName',
-          'itemName',
-          'description',
-          'price',
-          'category',
-          'available',
-          'savedAt'
-        ])
+        allow read, delete:
+          if isFavoritesOwner(userId);
 
-        && request.resource.data.keys().hasOnly([
-          'itemId',
-          'vendorId',
-          'vendorName',
-          'itemName',
-          'description',
-          'price',
-          'category',
-          'available',
-          'savedAt'
-        ])
+        allow create, update:
+          if isFavoritesOwner(userId)
 
-        && request.resource.data.itemId == favouriteId
-        && request.resource.data.vendorId is string
-        && request.resource.data.vendorName is string
-        && request.resource.data.itemName is string
-        && request.resource.data.description is string
-        && request.resource.data.price is number
-        && request.resource.data.category is string
-        && request.resource.data.available is bool
-        && request.resource.data.savedAt is timestamp;
+          && request.resource.data.keys().hasAll([
+            'itemId',
+            'vendorId',
+            'vendorName',
+            'itemName',
+            'description',
+            'price',
+            'category',
+            'available',
+            'savedAt'
+          ])
+
+          && request.resource.data.keys().hasOnly([
+            'itemId',
+            'vendorId',
+            'vendorName',
+            'itemName',
+            'description',
+            'price',
+            'category',
+            'available',
+            'savedAt'
+          ])
+
+          && request.resource.data.itemId == favouriteId
+          && request.resource.data.vendorId is string
+          && request.resource.data.vendorName is string
+          && request.resource.data.itemName is string
+          && request.resource.data.description is string
+          && request.resource.data.price is number
+          && request.resource.data.category is string
+          && request.resource.data.available is bool
+          && request.resource.data.savedAt is timestamp;
+      }
+    }
+
+    // Vendor information: administrator only.
+    match /vendors/{vendorId} {
+      allow read, write: if isAdmin();
     }
 
     // Default security: deny everything else.

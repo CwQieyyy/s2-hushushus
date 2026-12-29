@@ -3,18 +3,23 @@ import { useState } from "react";
 import { useVendors } from "../hooks/useVendors.js";
 import MenuList from "../components/MenuList.jsx";
 import { Loading, ErrorMessage } from "../components/Status.jsx";
+import { useAuth } from "../hooks/useAuth.js";
 import GroupOrderPanel from "../features/grouporder/GroupOrderPanel.jsx";
+import AllergenHalalManager from "../features/AllergensHalal/components/AllergenHalalManager.jsx";
+import RatingsAndReviews from "../features/ratingandreviews/RatingsAndReviews.jsx";
 
 // The :id part of /vendor/:id arrives through useParams().
 function VendorPage() {
   const { id } = useParams();
   const [showGroupOrders, setShowGroupOrders] = useState(false);
   const { vendors, loading, error, reload } = useVendors();
+  const { userRole } = useAuth();
 
   if (loading) return <Loading />;
   if (error) return <ErrorMessage message={error} onRetry={reload} />;
 
   const vendor = vendors.find((v) => v.id === id);
+
   if (!vendor) {
     return (
       <section>
@@ -31,6 +36,7 @@ function VendorPage() {
       <p>
         <Link to="/">← All vendors</Link>
       </p>
+
       <div className="vendor-heading-row">
         <div>
           <h2 className="section-title">{vendor.name}</h2>
@@ -38,7 +44,8 @@ function VendorPage() {
             {vendor.location} · {vendor.openHours}
           </p>
         </div>
-        {/* Feature: Group Orders*/}
+
+        {/* Feature: Group Orders */}
         {/* Owner: 2413110 */}
         <button
           className="group-order-toggle"
@@ -52,7 +59,15 @@ function VendorPage() {
         <GroupOrderPanel shopId={vendor.id} menuItems={vendor.menu} />
       </div>
 
-      <MenuList items={vendor.menu} />
+      <MenuList items={vendor.menu} vendor={vendor} />
+
+      {/* Allergen & Halal management — Owner: 2413997 */}
+      {userRole === "vendor" && (
+        <AllergenHalalManager vendor={vendor} />
+      )}
+
+      {/* Rating & Reviews — Owner: 2419572 */}
+      <RatingsAndReviews key={vendor.id} shopId={vendor.id} />
     </section>
   );
 }

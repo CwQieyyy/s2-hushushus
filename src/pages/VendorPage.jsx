@@ -4,6 +4,7 @@ import MenuList from '../components/MenuList.jsx'
 import { Loading, ErrorMessage } from '../components/Status.jsx'
 import { useAuth } from '../hooks/useAuth.js'
 import AllergenHalalManager from '../features/AllergensHalal/components/AllergenHalalManager.jsx'
+import RatingsAndReviews from '../features/ratingandreviews/RatingsAndReviews.jsx'
 
 // The :id part of /vendor/:id arrives through useParams().
 function VendorPage() {
@@ -41,9 +42,13 @@ function VendorPage() {
 
       <MenuList items={vendor.menu} vendor={vendor} />
 
+      {/* Allergen & Halal management — Owner: 2413997 */}
       {userRole === 'vendor' && (
         <AllergenHalalManager vendor={vendor} />
       )}
+
+      {/* Rating & Reviews — Owner: 2419572 */}
+      <RatingsAndReviews key={vendor.id} shopId={vendor.id} />
     </section>
   )
 }

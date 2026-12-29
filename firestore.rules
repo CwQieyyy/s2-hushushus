@@ -6,8 +6,12 @@ service cloud.firestore {
     // Check whether the logged-in user is an administrator.
     function isAdmin() {
       return request.auth != null
-        && exists(/databases/$(database)/documents/users/$(request.auth.uid))
-        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+        && exists(
+          /databases/$(database)/documents/users/$(request.auth.uid)
+        )
+        && get(
+          /databases/$(database)/documents/users/$(request.auth.uid)
+        ).data.role == 'admin';
     }
 
     // Check whether the user owns the account.
@@ -23,9 +27,8 @@ service cloud.firestore {
 
       allow write: if false;
 
-      // Favorites feature.
+      // Favourites feature.
       match /favourites/{favouriteId} {
-
         allow read, delete:
           if isFavoritesOwner(userId);
 
@@ -68,9 +71,17 @@ service cloud.firestore {
       }
     }
 
-    // Vendor information: administrator only.
+    // Vendor information.
     match /vendors/{vendorId} {
-      allow read, write: if isAdmin();
+      // Administrators can manage all vendor documents.
+      // Vendors can only read their own shop.
+      allow read: if isAdmin()
+        || (
+          request.auth != null
+          && resource.data.ownerUid == request.auth.uid
+        );
+
+      allow write: if isAdmin();
     }
 
     // Default security: deny everything else.

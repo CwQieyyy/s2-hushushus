@@ -34,7 +34,6 @@ service cloud.firestore {
 
         allow create, update:
           if isFavoritesOwner(userId)
-
           && request.resource.data.keys().hasAll([
             'itemId',
             'vendorId',
@@ -46,7 +45,6 @@ service cloud.firestore {
             'available',
             'savedAt'
           ])
-
           && request.resource.data.keys().hasOnly([
             'itemId',
             'vendorId',
@@ -58,7 +56,6 @@ service cloud.firestore {
             'available',
             'savedAt'
           ])
-
           && request.resource.data.itemId == favouriteId
           && request.resource.data.vendorId is string
           && request.resource.data.vendorName is string

@@ -7,6 +7,7 @@ import { useAuth } from "../hooks/useAuth.js";
 import GroupOrderPanel from "../features/grouporder/GroupOrderPanel.jsx";
 import AllergenHalalManager from "../features/AllergensHalal/components/AllergenHalalManager.jsx";
 import RatingsAndReviews from "../features/ratingandreviews/RatingsAndReviews.jsx";
+import QueueEstimator from "../features/queueestimator/QueueEstimator.jsx";
 
 // The :id part of /vendor/:id arrives through useParams().
 function VendorPage() {
@@ -60,6 +61,10 @@ function VendorPage() {
       </div>
 
       <MenuList items={vendor.menu} vendor={vendor} />
+
+      {/* Feature: Queue Estimator */}
+      {/* Owner: 2416428 */}
+      <QueueEstimator shopId={vendor.id} />
 
       {/* Allergen & Halal management — Owner: 2413997 */}
       {userRole === "vendor" && (

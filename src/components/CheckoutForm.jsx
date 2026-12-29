@@ -26,7 +26,7 @@ function validate(values) {
 }
 
 // A CONTROLLED form: every input's value comes from state, and every change updates state.
-function CheckoutForm({ onPlaceOrder }) {
+function CheckoutForm({ onPlaceOrder, disabled = false }) {
   const [values, setValues] = useState({
     name: "",
     mahallah: "",
@@ -40,7 +40,10 @@ function CheckoutForm({ onPlaceOrder }) {
   }
 
   function handleSubmit(event) {
-    event.preventDefault(); // stop the browser reloading the page
+    event.preventDefault();
+
+    if (disabled) return;
+
     const found = validate(values);
     setErrors(found);
     if (Object.keys(found).length === 0) {
@@ -58,6 +61,7 @@ function CheckoutForm({ onPlaceOrder }) {
         name="name"
         value={values.name}
         onChange={handleChange}
+        disabled={disabled}
       />
       {errors.name && <p className="field-error">{errors.name}</p>}
 
@@ -67,6 +71,7 @@ function CheckoutForm({ onPlaceOrder }) {
         name="mahallah"
         value={values.mahallah}
         onChange={handleChange}
+        disabled={disabled}
       >
         <option value="">Select…</option>
         {MAHALLAHS.map((m) => (
@@ -84,11 +89,12 @@ function CheckoutForm({ onPlaceOrder }) {
         type="time"
         value={values.pickupTime}
         onChange={handleChange}
+        disabled={disabled}
       />
       {errors.pickupTime && <p className="field-error">{errors.pickupTime}</p>}
 
-      <button type="submit" className="btn">
-        Place order
+      <button type="submit" className="btn" disabled={disabled}>
+        {disabled ? "Submitting..." : "Place order"}
       </button>
     </form>
   );

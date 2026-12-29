@@ -88,7 +88,7 @@ function MenuItemCard({ item, vendor, onAdd }) {
       <button
         className="btn"
         disabled={!item.available}
-        onClick={() => onAdd(item)}
+        onClick={() => onAdd({ ...item, vendorId: vendor.id, vendorName: vendor.name })}
       >
         {item.available ? "Add to cart" : "Sold out"}
       </button>

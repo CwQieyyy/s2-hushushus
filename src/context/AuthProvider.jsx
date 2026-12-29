@@ -8,38 +8,35 @@ import {
   onAuthStateChanged,
   updateProfile,
 } from "firebase/auth";
-import { doc, getDoc } from "firebase/firestore";
 import { auth, db } from "../firebase.js";
+import { doc, getDoc } from "firebase/firestore";
 import { AuthContext } from "./auth-context.js";
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [role, setRole] = useState(null);
+  const [userRole, setUserRole] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
       setLoading(true);
+      setUser(firebaseUser);
+      setUserRole(null);
 
-      try {
-        if (firebaseUser) {
-          const userDoc = await getDoc(
-            doc(db, "users", firebaseUser.uid)
-          );
+      if (firebaseUser) {
+        try {
+          const userRef = doc(db, "users", firebaseUser.uid);
+          const userSnapshot = await getDoc(userRef);
 
-          setUser(firebaseUser);
-          setRole(userDoc.exists() ? userDoc.data().role : null);
-        } else {
-          setUser(null);
-          setRole(null);
+          if (userSnapshot.exists()) {
+            setUserRole(userSnapshot.data().role || null);
+          }
+        } catch (error) {
+          console.error("Failed to retrieve user role:", error);
         }
-      } catch (error) {
-        console.error("Error retrieving user role:", error);
-        setUser(firebaseUser);
-        setRole(null);
-      } finally {
-        setLoading(false);
       }
+
+      setLoading(false);
     });
 
     return unsubscribe;
@@ -70,7 +67,8 @@ export function AuthProvider({ children }) {
 
   const value = {
     user,
-    role,
+    userRole,
+    role: userRole,
     loading,
     register,
     login,

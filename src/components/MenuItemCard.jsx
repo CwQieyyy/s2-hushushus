@@ -1,16 +1,22 @@
+// MenuItemCard gets one item through props and reports clicks upward through onAdd.
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router";
 import { useAuth } from "../hooks/useAuth.js";
 import { useFavorites } from "../features/favorites/useFavorites.js";
+import { useMenuInformation } from "../features/AllergensHalal/hooks/useMenuInformation.js";
+import AllergenInfo from "../features/AllergensHalal/components/AllergenInfo.jsx";
+import HalalInfo from "../features/AllergensHalal/components/HalalInfo.jsx";
 
-// MenuItemCard shows the menu item, lets students save it, and reports cart clicks.
 function MenuItemCard({ item, vendor, onAdd }) {
+  const { information, loading, error } = useMenuInformation(item.id);
+
   const { user, loading: authLoading } = useAuth();
   const {
     isFavorite,
     loading: favoritesLoading,
     toggleFavorite,
   } = useFavorites();
+
   const navigate = useNavigate();
   const location = useLocation();
   const [favoriteError, setFavoriteError] = useState("");
@@ -23,10 +29,13 @@ function MenuItemCard({ item, vendor, onAdd }) {
     }
 
     setFavoriteError("");
+
     try {
       await toggleFavorite(item, vendor);
     } catch (error) {
-      setFavoriteError(error.message || "Could not update your favourites.");
+      setFavoriteError(
+        error.message || "Could not update your favourites."
+      );
     }
   }
 
@@ -36,6 +45,7 @@ function MenuItemCard({ item, vendor, onAdd }) {
         <div className="thumb" aria-hidden="true">
           {item.name.charAt(0)}
         </div>
+
         <button
           type="button"
           className={`favorite-toggle${saved ? " is-favorite" : ""}`}
@@ -52,15 +62,29 @@ function MenuItemCard({ item, vendor, onAdd }) {
           {saved ? "♥" : "♡"}
         </button>
       </div>
+
       <p className="tag">{item.category}</p>
       <h3>{item.name}</h3>
       <p className="muted">{item.description}</p>
       <p className="price">RM {item.price.toFixed(2)}</p>
+
+      {loading ? (
+        <p className="muted">Loading food information...</p>
+      ) : error ? (
+        <p className="muted">Food information currently unavailable.</p>
+      ) : (
+        <>
+          <HalalInfo status={information?.halalStatus} />
+          <AllergenInfo information={information} />
+        </>
+      )}
+
       {favoriteError && (
         <p className="field-error" role="alert">
           {favoriteError}
         </p>
       )}
+
       <button
         className="btn"
         disabled={!item.available}

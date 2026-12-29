@@ -47,7 +47,7 @@ function AllergenHalalManager({ vendor, onClose }) {
     setMessage('')
   }, [information])
 
-  if (userRole !== 'vendor') {
+  if (userRole !== 'vendor' && userRole !== 'admin') {
     return <p>You are not authorised to manage this information.</p>
   }
 

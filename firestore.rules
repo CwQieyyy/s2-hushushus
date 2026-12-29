@@ -321,6 +321,63 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+
+    // Feature: Allergen & Halal
+    // Owner: 2413997
+
+    // Allow customers to view food information.
+    match /menuInformation/{menuItemId} {
+      allow read: if signedIn();
+
+      // Only the shop owner or admin can add food information.
+      allow create: if (
+          isShopOwner(request.resource.data.vendorId)
+          || isAdmin()
+        )
+        && request.resource.data.keys().hasOnly([
+          'vendorId',
+          'menuItemId',
+          'halalStatus',
+          'allergens',
+          'notes',
+          'updatedAt'
+        ])
+        && request.resource.data.menuItemId == menuItemId
+        && request.resource.data.halalStatus in [
+          'certified',
+          'vendor_declared',
+          'not_specified',
+          'non_halal'
+        ]
+        && request.resource.data.allergens is list
+        && request.resource.data.notes is string;
+
+      // Only the shop owner or admin can update food information.
+      allow update: if (
+          isShopOwner(resource.data.vendorId)
+          || isAdmin()
+        )
+        && request.resource.data.vendorId == resource.data.vendorId
+        && request.resource.data.menuItemId == resource.data.menuItemId
+        && request.resource.data.diff(resource.data)
+          .affectedKeys().hasOnly([
+            'halalStatus',
+            'allergens',
+            'notes',
+            'updatedAt'
+          ])
+        && request.resource.data.halalStatus in [
+          'certified',
+          'vendor_declared',
+          'not_specified',
+          'non_halal'
+        ]
+        && request.resource.data.allergens is list
+        && request.resource.data.notes is string;
+
+      allow delete: if false;
+    }
+
     // Default security: deny everything else.
     match /{document=**} {
       allow read, write: if false;

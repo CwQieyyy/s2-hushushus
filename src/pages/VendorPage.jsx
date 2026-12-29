@@ -67,7 +67,7 @@ function VendorPage() {
       <QueueEstimator shopId={vendor.id} />
 
       {/* Allergen & Halal management — Owner: 2413997 */}
-      {userRole === "vendor" && (
+      {(userRole === "vendor" || userRole === "admin") && (
         <AllergenHalalManager vendor={vendor} />
       )}
 

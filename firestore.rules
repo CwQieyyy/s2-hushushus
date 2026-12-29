@@ -3,12 +3,85 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Setup lead adds this once
-    function shopOwner(shopId) {
-      return get(/databases/$(database)/documents/vendors/$(shopId)).data.ownerUid;
+    // Check whether the logged-in user is an administrator.
+    function isAdmin() {
+      return request.auth != null
+        && exists(
+          /databases/$(database)/documents/users/$(request.auth.uid)
+        )
+        && get(
+          /databases/$(database)/documents/users/$(request.auth.uid)
+        ).data.role == 'admin';
     }
 
-    // Default: deny access unless a feature rule allows it
+    // Check whether the user owns the account.
+    function isFavoritesOwner(userId) {
+      return request.auth != null
+        && request.auth.uid == userId;
+    }
+
+    // User account and role information.
+    match /users/{userId} {
+      allow read: if request.auth != null
+        && request.auth.uid == userId;
+
+      allow write: if false;
+
+      // Favourites feature.
+      match /favourites/{favouriteId} {
+        allow read, delete:
+          if isFavoritesOwner(userId);
+
+        allow create, update:
+          if isFavoritesOwner(userId)
+          && request.resource.data.keys().hasAll([
+            'itemId',
+            'vendorId',
+            'vendorName',
+            'itemName',
+            'description',
+            'price',
+            'category',
+            'available',
+            'savedAt'
+          ])
+          && request.resource.data.keys().hasOnly([
+            'itemId',
+            'vendorId',
+            'vendorName',
+            'itemName',
+            'description',
+            'price',
+            'category',
+            'available',
+            'savedAt'
+          ])
+          && request.resource.data.itemId == favouriteId
+          && request.resource.data.vendorId is string
+          && request.resource.data.vendorName is string
+          && request.resource.data.itemName is string
+          && request.resource.data.description is string
+          && request.resource.data.price is number
+          && request.resource.data.category is string
+          && request.resource.data.available is bool
+          && request.resource.data.savedAt is timestamp;
+      }
+    }
+
+    // Vendor information.
+    match /vendors/{vendorId} {
+      // Administrators can manage all vendor documents.
+      // Vendors can only read their own shop.
+      allow read: if isAdmin()
+        || (
+          request.auth != null
+          && resource.data.ownerUid == request.auth.uid
+        );
+
+      allow write: if isAdmin();
+    }
+
+    // Default security: deny everything else.
     match /{document=**} {
       allow read, write: if false;
     }

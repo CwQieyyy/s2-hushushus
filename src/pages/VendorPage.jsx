@@ -15,22 +15,35 @@ function VendorPage() {
   if (error) return <ErrorMessage message={error} onRetry={reload} />
 
   const vendor = vendors.find((v) => v.id === id)
+
   if (!vendor) {
     return (
       <section>
         <h2 className="section-title">Vendor not found</h2>
-        <p className="muted">There is no vendor called “{id}”. <Link to="/">Back to vendors</Link></p>
+        <p className="muted">
+          There is no vendor called “{id}”. <Link to="/">Back to vendors</Link>
+        </p>
       </section>
     )
   }
 
   return (
     <section>
-      <p><Link to="/">← All vendors</Link></p>
+      <p>
+        <Link to="/">← All vendors</Link>
+      </p>
+
       <h2 className="section-title">{vendor.name}</h2>
-      <p className="muted">{vendor.location} · {vendor.openHours}</p>
-      <MenuList items={vendor.menu} />
-      {userRole === 'vendor' && (<AllergenHalalManager vendor={vendor} />)}
+
+      <p className="muted">
+        {vendor.location} · {vendor.openHours}
+      </p>
+
+      <MenuList items={vendor.menu} vendor={vendor} />
+
+      {userRole === 'vendor' && (
+        <AllergenHalalManager vendor={vendor} />
+      )}
     </section>
   )
 }

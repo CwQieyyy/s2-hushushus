@@ -4,6 +4,7 @@ import {
   initializeFirestore,
   persistentLocalCache,
   persistentMultipleTabManager,
+  connectFirestoreEmulator,
 } from "firebase/firestore";
 
 // Firebase configuration from .env.local
@@ -30,4 +31,6 @@ if (import.meta.env.VITE_USE_EMULATORS === "true") {
   connectAuthEmulator(auth, "http://127.0.0.1:9099", {
     disableWarnings: true,
   });
+
+  connectFirestoreEmulator(db, "http://127.0.0.1:8080");
 }

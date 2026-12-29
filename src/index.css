@@ -483,6 +483,68 @@ a.card:hover {
   align-items: center;
 }
 
+
+/* Feature: Group Orders
+   Owner: 2413110 */
+
+.vendor-heading-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.vendor-heading-row .section-title {
+  margin: 0 0 0.4rem;
+}
+
+.group-order-toggle {
+  flex-shrink: 0;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--green);
+  border-radius: 10px;
+  background: var(--green);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.group-order-toggle:hover {
+  opacity: 0.9;
+}
+
+.group-order-panel {
+  border: 1px solid #c9e2de;
+  border-left: 5px solid var(--green);
+  margin-bottom: 1.5rem;
+}
+
+.group-order-panel h3 {
+  color: var(--green);
+}
+
+.group-order-panel .form {
+  margin-top: 1rem;
+}
+
+.group-order-panel hr {
+  border: 0;
+  border-top: 1px solid #e4e7eb;
+  margin: 1.25rem 0;
+}
+
+@media (max-width: 480px) {
+  .vendor-heading-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .group-order-toggle {
+    width: 100%;
+  }
+}
+
 /* Feature: Favourites */
 /* Owner: 2418002 */
 .menu-card-top,

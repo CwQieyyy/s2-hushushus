@@ -14,20 +14,34 @@ service cloud.firestore {
         ).data.role == 'admin';
     }
 
+    // Check whether a user is signed in.
+    function signedIn() {
+      return request.auth != null;
+    }
+
     // Check whether the user owns the account.
     function isFavoritesOwner(userId) {
       return request.auth != null
         && request.auth.uid == userId;
     }
 
+    // Check whether the user belongs to a group order.
+    function isGroupMember(groupId) {
+      return signedIn()
+        && exists(
+          /databases/$(database)/documents/groupOrders/$(groupId)/members/$(request.auth.uid)
+        );
+    }
+
     // User account and role information.
     match /users/{userId} {
-      allow read: if request.auth != null
+      allow read: if signedIn()
         && request.auth.uid == userId;
 
       allow write: if false;
 
-      // Favourites feature.
+      // Feature: Favorites
+      // Owner: 2418002
       match /favourites/{favouriteId} {
         allow read, delete:
           if isFavoritesOwner(userId);
@@ -66,15 +80,31 @@ service cloud.firestore {
           && request.resource.data.available is bool
           && request.resource.data.savedAt is timestamp;
       }
+
+      // Feature: Group Orders
+      // Owner: 2413110
+      match /groupOrders/{groupId} {
+        allow read: if signedIn()
+          && request.auth.uid == userId;
+
+        allow create, update: if signedIn()
+          && request.auth.uid == userId
+          && request.resource.data.groupOrderId == groupId
+          && request.resource.data.shopId is string
+          && request.resource.data.groupName is string
+          && exists(
+            /databases/$(database)/documents/groupOrders/$(groupId)/members/$(request.auth.uid)
+          );
+
+        allow delete: if false;
+      }
     }
 
     // Vendor information.
     match /vendors/{vendorId} {
-      // Administrators can manage all vendor documents.
-      // Vendors can only read their own shop.
       allow read: if isAdmin()
         || (
-          request.auth != null
+          signedIn()
           && resource.data.ownerUid == request.auth.uid
         );
 
@@ -131,6 +161,102 @@ service cloud.firestore {
 
         // Users can delete their own review.
         allow delete: if isReviewOwner();
+      }
+    }
+
+    // Feature: Group Orders
+    // Owner: 2413110
+
+    match /groupOrderCodes/{code} {
+
+      allow get: if signedIn();
+
+      allow create: if signedIn()
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.groupOrderId is string
+        && getAfter(
+          /databases/$(database)/documents/groupOrders/$(request.resource.data.groupOrderId)
+        ).data.createdBy == request.auth.uid
+        && getAfter(
+          /databases/$(database)/documents/groupOrders/$(request.resource.data.groupOrderId)
+        ).data.joinCode == code;
+
+      allow update, delete, list: if false;
+    }
+
+    match /groupOrders/{groupId} {
+
+      allow read: if isGroupMember(groupId)
+        || (
+          signedIn()
+          && exists(
+            /databases/$(database)/documents/groupOrderCodes/$(resource.data.joinCode)
+          )
+          && get(
+            /databases/$(database)/documents/groupOrderCodes/$(resource.data.joinCode)
+          ).data.groupOrderId == groupId
+        );
+
+      allow create: if signedIn()
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.status == 'open'
+        && request.resource.data.shopId is string
+        && request.resource.data.groupName is string
+        && request.resource.data.joinCode is string;
+
+      allow update: if signedIn()
+        && resource.data.createdBy == request.auth.uid
+        && resource.data.status == 'open'
+        && request.resource.data.status == 'closed'
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status', 'closedAt']);
+
+      allow delete: if false;
+
+      match /members/{memberUid} {
+        allow read: if isGroupMember(groupId);
+
+        allow create: if signedIn()
+          && memberUid == request.auth.uid
+          && request.resource.data.uid == request.auth.uid
+          && (
+            getAfter(
+              /databases/$(database)/documents/groupOrders/$(groupId)
+            ).data.createdBy == request.auth.uid
+            ||
+            (
+              get(
+                /databases/$(database)/documents/groupOrders/$(groupId)
+              ).data.status == 'open'
+              && exists(
+                /databases/$(database)/documents/groupOrderCodes/$(get(
+                  /databases/$(database)/documents/groupOrders/$(groupId)
+                ).data.joinCode)
+              )
+              && get(
+                /databases/$(database)/documents/groupOrderCodes/$(get(
+                  /databases/$(database)/documents/groupOrders/$(groupId)
+                ).data.joinCode)
+              ).data.groupOrderId == groupId
+            )
+          );
+
+        allow update, delete: if false;
+      }
+
+      match /items/{itemId} {
+        allow read: if isGroupMember(groupId);
+
+        allow create: if isGroupMember(groupId)
+          && get(
+            /databases/$(database)/documents/groupOrders/$(groupId)
+          ).data.status == 'open'
+          && request.resource.data.addedBy == request.auth.uid
+          && request.resource.data.itemName is string
+          && request.resource.data.price is number
+          && request.resource.data.quantity == 1;
+
+        allow update, delete: if false;
       }
     }
 

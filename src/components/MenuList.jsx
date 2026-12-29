@@ -2,8 +2,9 @@ import MenuItemCard from "./MenuItemCard.jsx";
 import { useCart } from "../hooks/useCart.js";
 
 // MenuList gets addToCart from context instead of an onAdd prop.
-function MenuList({ items, vendor }) {
+function MenuList({ items, onAdd, vendor }) {
   const { addToCart } = useCart();
+  const handleAdd = onAdd || addToCart;
 
   if (items.length === 0) {
     return <p className="muted">No items on this menu yet.</p>;
@@ -16,7 +17,7 @@ function MenuList({ items, vendor }) {
           key={item.id}
           item={item}
           vendor={vendor}
-          onAdd={addToCart}
+          onAdd={handleAdd}
         />
       ))}
     </div>

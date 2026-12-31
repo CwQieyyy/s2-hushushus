@@ -10,8 +10,10 @@
 
 # Matric Number: 2418002
 
-| Week | AI Tool | AI Usage |
-| ---- | ------- | -------- |
+| Week    | AI Tool | AI Usage                                                                                                    |
+| ------- | ------- | ----------------------------------------------------------------------------------------------------------- |
+| Week 9  | ChatGPT | Used to create branch and add the Bulan Brew Shop.                                                          |
+| Week 10 | ChatGPT | Used to guide for developing the Favorites feature, set up FIrestore, check errors and test security rules. |
 
 # Matric Number: 2419572
 

@@ -16,6 +16,45 @@ Live: https://s2-hushushus.web.app
 
 ### Favorites (2418002)
 
+Shop: Bulan Brew
+Feature folder: `src/features/favorites`
+
+The Favorites feature allows users to save their favorite food and drink menu by clicking the heart button at the preferred menu.
+
+#### Main Functionalities
+
+- Add or remove menu item from favorites using the heart button
+- View all saved items on the My Favorites page
+- View item details, price and availability
+- Can add the favorite items directly to cart
+- View total number of saved items
+- View favorite updates in real time using Firestore
+- Each user can only favorite each menu item once
+
+#### Firestore Data Structure
+
+Favorites are stored under: `users/{userId}/favourites/{itemId}`
+
+| Field       | Description                       |
+| ----------- | --------------------------------- |
+| itemId      | Unique ID of the menu item        |
+| vendorId    | Unique ID of the shop             |
+| vendorName  | Name of the shop                  |
+| itemName    | Name of the saved menu item       |
+| description | Description of the menu item      |
+| price       | Price of the menu item            |
+| category    | Category of the menu item         |
+| available   | Availability of the menu item     |
+| savedAt     | Timestamp when the item was saved |
+
+#### Security Rules
+
+- Only authenticated users can access favorites
+- Users can only view, add, update or delete their own favorites
+- The item ID must match the favorite document ID
+- All required fields must be provided
+- Users cannot access another user's favorites
+
 ### Ratings & Reviews (2419572)
 
 Shop: Crave Corner  

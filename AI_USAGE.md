@@ -22,8 +22,10 @@
 
 # Matric Number: 2413110
 
-| Week | AI Tool | AI Usage |
-| ---- | ------- | -------- |
+| Week    | AI Tool | AI Usage                                                                                    |
+| ------- | ------- | ------------------------------------------------------------------------------------------- |
+| week 9  | Chatgpt | help understand branching confusion, setting up vendor through branching and learn about PR |
+| week 10 | Chatgpt | help with firestore rules update align with the feature addition                            |
 
 # Matric Number: 2413997
 

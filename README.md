@@ -56,4 +56,61 @@ Reviews are stored under:
 
 ### Group Orders (2413110)
 
+shop : YumsJom
+feature folder : `src/features/grouporder`
+
+this Group Orders feature allows students to create a shared food order from a shop. Other students can join using unique joining code and add their own menu items to the group order
+
+### Main Functionalities
+
+- create group order by entering group name
+- generate unique joining code
+- join existing group order using the joining code
+- view previous group order that been join before, from the selected shop
+- view group members and their shared menu items
+- add available menu items to the group order
+- automatically calculate the total price for the group order
+- get real time updates through Firestore
+- allow group organiser to close the group order
+
+### Firestore Data Structure
+
+group order information is stored in :
+
+- `groupOrders/{groupOrderId}`
+- `groupOrders/{groupOrderId}/members/{userId}`
+- `groupOrders/{groupOrderId}/items/{itemId}`
+- `groupOrderCodes/{joinCode}`
+- `users/{userId}/groupOrders/{groupOrderId}`
+
+| Field         | Description                             |
+| ------------- | --------------------------------------- |
+| shopId        | selected shop ID                        |
+| groupOrderId  | group order ID                          |
+| groupName     | group name                              |
+| joinCode      | code used to join group order           |
+| createdBy     | Organizer's user ID                     |
+| createdByName | organizer's name                        |
+| status        | group order status                      |
+| closedAt      | group closing time                      |
+| uid           | member's user ID                        |
+| displayName   | member's name                           |
+| menuItemId    | selected menu item ID                   |
+| price         | item price                              |
+| quantity      | item quantity                           |
+| addedBy       | user ID of the member that add the item |
+| addedByName   | name of the member that add the item    |
+| createdAt     | order creation time                     |
+
+#### Security Rules
+
+- users must sign in to create or join group order
+- group name required when creating a group
+- need valid joining code to join a group
+- only group members can view the member list and shared items
+- only the group organiser can close the group order
+- members can add items while the group order is open only and each item must have quantity 1
+- items and member records cannot be updated or deleted
+- users can only access their own group order history
+
 ### Allergens & Halal Info (2413997)

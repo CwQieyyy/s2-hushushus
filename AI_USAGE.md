@@ -33,3 +33,5 @@
 
 | Week | AI Tool | AI Usage |
 | ---- | ------- | -------- |
+| Week 9 | ChatGPT | Used for guidance on Git commands, branch creation and shop setup. |
+| Week 10 | ChatGPT | Used for coding assistance, troubleshooting and guidance on Firestore security rules. |

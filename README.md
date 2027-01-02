@@ -14,6 +14,46 @@ Live: https://s2-hushushus.web.app
 
 ### Queue Estimator (2416428)
 
+Shop: Qieyy Restaurant
+Feature folder: `src/features/queueestimator`
+
+The Queue Estimator feature allows students to check the estimated waiting time before placing an order. It uses the number of active orders and the shop's preparation time to calculate the estimated waiting time.
+
+#### Main Functionalities
+
+- View the number of active orders in a shop
+- View the estimated waiting time
+- Calculate waiting time based on active orders and preparation time
+- Allow shop owners to update the preparation time
+- Receive real-time queue updates using Firestore
+- Display updated waiting estimates when new orders are placed
+- Support different preparation times for each shop
+
+#### Firestore Data Structure
+
+Queue settings are stored under:
+
+`shopQueueSettings/{shopId}`
+
+Queue orders are stored under:
+
+`shopQueues/{shopId}/orders/{orderId}`
+
+| Field | Description |
+| ----- | ----------- |
+| prepMinutes | Preparation time required for each order |
+| status | Current order status |
+| createdAt | Timestamp when the order is created |
+
+#### Security Rules
+
+- Only authenticated users can view queue information
+- Only the shop owner or admin can update preparation time
+- Preparation time must be between 1 and 120 minutes
+- Queue orders can only be created with pending status
+- Only the shop owner or admin can update order status
+- Queue orders cannot be deleted
+
 ### Favorites (2418002)
 
 Shop: Bulan Brew

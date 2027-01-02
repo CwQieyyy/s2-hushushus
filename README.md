@@ -8,7 +8,7 @@ Live: https://s2-hushushus.web.app
 | 2418002 | Member     | Bulan Brew       | Favorites             | feature-favorites         | src/features/favorites        |
 | 2419572 | Member     | Crave Corner     | Ratings & Reviews     | feature-ratingsandreviews | src/features/ratingandreviews |
 | 2413110 | Member     | Yumsjom          | Group Orders          | feature-grouporder        | src/features/grouporder       |
-| 2413997 | Member     | Chowder Fed      | Allergen & Halal Info | AllergensHalal            | src/features/AllergensHalal   |
+| 2413997 | Member     | Chowder Fed      | Allergen & Halal Info | feature-AllergensHalal            | src/features/AllergensHalal   |
 
 ## Features
 
@@ -153,3 +153,42 @@ group order information is stored in :
 - users can only access their own group order history
 
 ### Allergens & Halal Info (2413997)
+
+Shop: Chowder Fed  
+Feature folder: `src/features/AllergensHalal`
+
+The Allergens & Halal Info feature allows students to view halal status and allergen information for individual menu items. Shop owners can manage food information to help students make informed food choices.
+
+#### Main Functionalities
+
+- View halal status for each menu item
+- View allergen information and additional food notes
+- Select individual menu items to manage food information
+- Set halal status from four available options
+- Select multiple allergens for each menu item
+- Add and update additional food notes
+- Save and retrieve food information using Firestore
+
+#### Firestore Data Structure
+
+Food information is stored under:
+`menuInformation/{menuItemId}`
+
+| Field | Description |
+| ----- | ----------- |
+| vendorId | Unique ID of the shop |
+| menuItemId | Unique ID of the menu item |
+| halalStatus | Halal status of the menu item |
+| allergens | List of allergens in the menu item |
+| notes | Additional food information |
+| updatedAt | Latest update timestamp |
+
+#### Security Rules
+
+- Only authenticated users can view food information
+- Only the shop owner or admin can add or update food information
+- The menu item ID must match the document ID when creating food information
+- Halal status must be one of the four allowed values
+- Allergens must be stored as a list
+- Additional notes must be stored as a string
+- Vendor ID and menu item ID cannot be changed when updating food information

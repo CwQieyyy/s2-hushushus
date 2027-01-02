@@ -692,3 +692,14 @@ a.card:hover {
 .container a.favorites-browse {
   color: #fff;
 }
+
+/* PWA offline status banner */
+.offline-banner {
+  background-color: #fff3cd;
+  color: #664d03;
+  border: 1px solid #ffecb5;
+  padding: 0.85rem 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
